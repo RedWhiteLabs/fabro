@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fabro, dosya dönüştürücü</title>
+<meta name="description" content="Windows için dosya dönüştürücü. Görsel, video, ses, PDF, tablo ve arşiv. Dosyaların bilgisayarından çıkmaz. Ücretsiz ve Türkçe.">
+<meta property="og:title" content="Fabro"><meta property="og:description" content="Görsel, video, ses, PDF, tablo ve arşiv dönüştürür. Dosyaların bilgisayarından çıkmaz."><meta property="og:image" content="https://redwhitelabs.github.io/fabro/img/paylasim.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://redwhitelabs.github.io/fabro/">
+<link rel="icon" href="img/icon.png">
+<style>
+  * { box-sizing: border-box; }
+  :root { --g: clamp(20px, 4vw, 56px); --y: #dfae3c; }
+  body { margin: 0; background: #242424; color: #ececec; font: 400 17px/1.55 Bahnschrift, "DIN Alternate", "Segoe UI", system-ui, sans-serif; }
+  h1, h2, p, dl, dd { margin: 0; }
+  a { color: inherit; text-underline-offset: 3px; }
+  button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
+  :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .top { display: flex; align-items: center; gap: 20px; padding: 46px var(--g) 8px; }
+  .top img { width: 56px; height: 56px; }
+  h1 { font-size: 46px; font-weight: 600; line-height: 1; }
+  .say { padding: 14px var(--g) 34px; max-width: 46ch; box-sizing: content-box; font-size: 19px; color: #c4c4c4; }
+  .kind { display: grid; grid-template-columns: 190px 1fr minmax(230px, 30%); gap: 4px 28px; align-items: baseline; margin: 0 var(--g); padding: 19px 0; border-top: 1px solid #454545; }
+  .kind h2 { font-size: 23px; font-weight: 600; line-height: 1.2; }
+  .to { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+  .to button { padding: 2px 0 3px; border-bottom: 2px solid transparent; color: #a6a6a6; }
+  .to button:hover { color: #fff; } .to button[aria-pressed=true] { color: #fff; font-weight: 600; border-color: var(--y); }
+  .file { color: #9c9c9c; overflow-wrap: anywhere; } .file b { color: #fff; font-weight: 600; }
+  .cmds { position: sticky; bottom: 0; z-index: 2; display: flex; min-height: 72px; margin-top: 26px; background: #1a1a1a; overflow-x: auto; }
+  .cmds > * { flex: none; display: flex; flex-direction: column; justify-content: center; padding: 10px 26px; font-weight: 600; line-height: 1.35; }
+  .cmds span { font-weight: 400; font-size: 14px; color: #9c9c9c; }
+  .cmds a { padding: 10px 34px 10px var(--g); background: var(--y); color: #1f1a0c; font-size: 19px; text-decoration: none; } .cmds a:hover { background: #ebbd50; } .cmds a span { color: #1f1a0c; }
+  .shot { display: block; width: 100%; max-width: 1500px; height: auto; margin: 0 auto; padding: 56px var(--g) 26px; }
+  .table { padding: 30px var(--g) 72px; }
+  .table dl { max-width: 1060px; }
+  .table dl > div { display: grid; grid-template-columns: 210px 1fr; gap: 4px 28px; padding: 22px 0; border-top: 1px solid #454545; }
+  .table dt { font-size: 23px; font-weight: 600; line-height: 1.2; }
+  .table dd { max-width: 66ch; color: #bdbdbd; } .table b { color: #fff; font-weight: 600; }
+  .table dd p + p { margin-top: 10px; }
+  @media (max-width: 800px) { .kind { grid-template-columns: 1fr; } .file { order: 1; } .to { order: 2; } .table dl > div { grid-template-columns: 1fr; } .top { padding-top: 30px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><img src="img/icon.png" alt=""><h1>Fabro</h1></div>
+  <p class="say">Dosyayı bırak, ne olacağını seç. Dönüşüm kendi bilgisayarında yapılır, hiçbir siteye yüklenmez.</p>
+</header>
+<div id="kinds"></div>
+<nav class="cmds">
+  <a href="https://github.com/RedWhiteLabs/fabro/releases/latest/download/FabroSetup.exe">İndir<span>Ücretsiz, 68 MB</span></a>
+  <div>Dosya ekle<span>Ctrl O</span></div><div>Klasör ekle<span>Ctrl Shift O</span></div><div>Sağ tık<span>Fabro’da aç</span></div>
+</nav>
+<main>
+  <img class="shot" src="img/uygulama.webp" width="1856" height="1248" alt="Fabro. Dosyalar türüne göre ayrılmış, yanlarında yeni halleri ve boyutları yazıyor." loading="lazy">
+  <section class="table"><dl>
+    <div><dt>Asıl dosya</dt><dd>Hiç değişmez. Sonuç yanına yeni bir dosya olarak çıkar, aynı adda dosya varsa üstüne yazılmaz.</dd></div>
+    <div><dt>Küçültme</dt><dd>“En çok 50 MB olsun” de, gerisini Fabro ayarlar. O boyuta sığmıyorsa en az kaç MB gerektiğini söyler.</dd></div>
+    <div><dt>Kesme, kırpma</dt><dd>Videonun başını sonunu at, kareyi kırp, tek kareyi fotoğraf olarak kaydet. Ses ve videoyu böler ya da sırayla birleştirir.</dd></div>
+    <div><dt>PDF</dt><dd>Birleştirir, sayfalarını ayırır, istediğin sayfaları alır, görsele çevirir. Görsellerden de PDF yapar.</dd></div>
+    <div><dt>Açabildikleri</dt><dd><p>HEIC, JPG, PNG, WEBP, AVIF, TIFF, BMP, SVG, ICO. MP4, MOV, MKV, WEBM, AVI, WMV, GIF, TS, FLV, MPG. MP3, M4A, WAV, FLAC, OGG, OPUS, AIFF, WMA, AAC.</p><p>XLSX, XLS, ODS, CSV. TXT, MD, HTML. SRT, VTT. ZIP, RAR, 7Z, TAR, GZ.</p></dd></div>
+    <div><dt>Gizlilik</dt><dd>Hesap yok, yükleme yok. İnternete yalnızca günde bir, GitHub’da yeni sürüm var mı diye bakmak için çıkar. Hakkında penceresinden kapanır.</dd></div>
+    <div><dt>Güncelleme</dt><dd>Yeni sürümü haber verir, sen onaylayınca kendisi indirip kurar. <a href="https://github.com/RedWhiteLabs/fabro/releases">Neler değişti</a></dd></div>
+    <div><dt>Kurulum</dt><dd><p>Windows 10 ve 11. Yönetici izni istemez, diskte 220 MB yer kaplar.</p><p>Programın dijital sertifikası yok, bu yüzden Windows ilk açılışta “bilgisayarınızı korudu” der. <b>Ek bilgi</b>, sonra <b>Yine de çalıştır</b>.</p></dd></div>
+    <div><dt>İçindekiler</dt><dd>Video ve sesi <a href="https://ffmpeg.org">FFmpeg</a> (GPL 3) çevirir. <a href="https://github.com/FFmpeg/FFmpeg/commit/4348bde2d2">Kaynak kodu</a>, <a href="https://github.com/yt-dlp/FFmpeg-Builds">derleme dosyaları</a>.</dd></div>
+    <div><dt>Diğerleri</dt><dd>Aynı elden çıkan <a href="https://redwhitelabs.github.io/capto/">Capto</a> ekran görüntüsü alır, <a href="https://redwhitelabs.github.io/lenso/">Lenso</a> fotoğraf ve video gösterir.</dd></div>
+  </dl></section>
+</main>
+<script>
+// Uygulamadaki seçimin küçüğü: biçime basınca dosyanın yeni adı değişir
+const K = [
+  ['Görsel', 'tatil.heic', ['JPG', 'PNG', 'WEBP', 'AVIF', 'TIFF', 'BMP', 'ICO', 'PDF']],
+  ['Video', 'deniz kenarı.mov', ['MP4', 'MKV', 'WEBM', 'AVI', 'WMV', 'GIF', 'MP3', 'WAV']],
+  ['Ses', 'ses kaydı.wav', ['MP3', 'M4A', 'FLAC', 'OGG', 'OPUS', 'AIFF', 'WMA']],
+  ['PDF', 'sözleşme.pdf', ['JPG', 'PNG']],
+  ['Tablo', 'bütçe.csv', ['XLSX', 'ODS', 'TSV', 'PDF']],
+  ['Yazı', 'notlar.md', ['PDF', 'HTML', 'TXT']],
+];
+for (const [name, from, to] of K) {
+  const row = document.createElement('section'), h = document.createElement('h2'), box = document.createElement('div'), out = document.createElement('p'), b = document.createElement('b');
+  row.className = 'kind'; h.textContent = name; box.className = 'to'; out.className = 'file'; out.setAttribute('aria-live', 'polite');
+  out.append(from + ' → ', b);
+  const pick = t => { b.textContent = from.replace(/[^.]+$/, t.toLowerCase()); [...box.children].forEach(x => x.setAttribute('aria-pressed', x.textContent === t)); };
+  for (const t of to) { const x = document.createElement('button'); x.textContent = t; x.onclick = () => pick(t); box.append(x); }
+  row.append(h, box, out); document.getElementById('kinds').append(row); pick(to[0]);
+}
+</script>
+</body>
+</html>
